@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Pass Prediction</title>
+</head>
+<body>
+
+    <h1>Student Pass Prediction System</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Study Hours:</label><br>
+        <input type="number" name="study_hours" required><br><br>
+
+        <label>Attendance (%):</label><br>
+        <input type="number" name="attendance" required><br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <br>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+
+</body>
+</html>
+<!--         What does this code do?
+1. Form
+<form method="POST">
+
+Sends the data to Django using the POST method.
+
+2. CSRF Token
+{% csrf_token %}
+
+This is required by Django for form security.
+
+3. Study Hours Input
+<input type="number" name="study_hours" required>
+
+The user enters the number of study hours.
+
+4. Attendance Input
+<input type="number" name="attendance" required>
+
+The user enters the attendance percentage.
+
+5. Predict Button
+<button type="submit">Predict</button>
+
+When clicked, the form data is sent to views.py.
+
+6. Display Result
+{% if result %}
+<h2>Result: {{ result }}</h2>
+{% endif %}
+
+After the prediction, Django will display either:
+
+Result: PASS
+
+or
+
+Result: FAIL
+Project Flow
+index.html
+     │
+     ▼
+User enters:
+Study Hours
+Attendance
+     │
+     ▼
+Click Predict
+     │
+     ▼
+request.POST
+     │
+     ▼
+views.py
+     │
+     ▼
+AI Model (Logistic Regression)
+     │
+     ▼
+PASS / FAIL
+     │
+     ▼
+index.html-->
